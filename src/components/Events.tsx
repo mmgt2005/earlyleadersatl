@@ -134,37 +134,39 @@ export default function Events({ events, hasMore, onShowMore, onRsvp }: EventsPr
               <p style={{ fontSize: 11.5, fontWeight: 700, color: "#8a6d00", margin: "0 0 10px" }}>
                 {spotsLabel(ev)}
               </p>
-              {spotsLeft(ev) <= 0 ? (
-                <span
-                  style={{
-                    display: "inline-block",
-                    background: "#ece9e2",
-                    color: "#8a877e",
-                    padding: "9px 20px",
-                    borderRadius: 999,
-                    fontWeight: 700,
-                    fontSize: 12,
-                    cursor: "default",
-                  }}
-                >
-                  Full
-                </span>
-              ) : (
-                <span
-                  onClick={() => onRsvp(i)}
-                  style={{
-                    display: "inline-block",
-                    background: "#282882",
-                    color: "#FFDD00",
-                    padding: "9px 20px",
-                    borderRadius: 999,
-                    fontWeight: 700,
-                    fontSize: 12,
-                    cursor: "pointer",
-                  }}
-                >
-                  RSVP
-                </span>
+              {!ev.flyerUrl && !ev.registrationUrl && (
+                spotsLeft(ev) <= 0 ? (
+                  <span
+                    style={{
+                      display: "inline-block",
+                      background: "#ece9e2",
+                      color: "#8a877e",
+                      padding: "9px 20px",
+                      borderRadius: 999,
+                      fontWeight: 700,
+                      fontSize: 12,
+                      cursor: "default",
+                    }}
+                  >
+                    Full
+                  </span>
+                ) : (
+                  <span
+                    onClick={() => onRsvp(i)}
+                    style={{
+                      display: "inline-block",
+                      background: "#282882",
+                      color: "#FFDD00",
+                      padding: "9px 20px",
+                      borderRadius: 999,
+                      fontWeight: 700,
+                      fontSize: 12,
+                      cursor: "pointer",
+                    }}
+                  >
+                    RSVP
+                  </span>
+                )
               )}
             </div>
           </div>
