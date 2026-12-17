@@ -60,15 +60,21 @@ short sentences; it isn't shown anywhere else on the page.
 
 **Events tab columns:**
 
-| Title | Date | Blurb | When | Capacity | Registered |
-|---|---|---|---|---|---|
-| Book Fair Kickoff | 2026-09-14 | Community book fair with free titles for every child. | Sat · 10am–2pm · Atlanta, GA | 40 | 28 |
+| Title | Date | Blurb | When | Capacity | Registered | Flyer URL | Registration URL |
+|---|---|---|---|---|---|---|---|
+| Book Fair Kickoff | 2026-09-14 | Community book fair with free titles for every child. | Sat · 10am–2pm · Atlanta, GA | 40 | 28 | https://... | https://... |
 
 Column headers are matched case-insensitively and ignoring spaces, so exact
 capitalization doesn't matter. `Date` accepts anything `new Date()` can parse (ISO
 `2026-09-14` or `9/14/2026` both work); the site derives the day/month badge from it.
 Row order in the sheet is the display order (among events not yet filtered out —
 see below).
+
+`Flyer URL` and `Registration URL` are both optional — leave either blank and its
+link just doesn't show. When filled in, they render as small "Flyer" / "Register"
+links on the event card (opening in a new tab), independent of the built-in RSVP
+button — useful for an event that collects RSVPs through an external form instead
+of (or alongside) the site's own RSVP flow.
 
 **Past events are hidden automatically** — once an event's `Date` is before today
 (compared by calendar date, not exact time, so an event still shows through the end

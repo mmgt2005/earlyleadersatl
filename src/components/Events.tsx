@@ -107,6 +107,30 @@ export default function Events({ events, hasMore, onShowMore, onRsvp }: EventsPr
               <p style={{ fontSize: 12, fontWeight: 700, color: "#282882", margin: "0 0 8px" }}>
                 {ev.when}
               </p>
+              {(ev.flyerUrl || ev.registrationUrl) && (
+                <p style={{ fontSize: 12, fontWeight: 700, margin: "0 0 8px", display: "flex", gap: 14 }}>
+                  {ev.flyerUrl && (
+                    <a
+                      href={ev.flyerUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ color: "#282882" }}
+                    >
+                      Flyer
+                    </a>
+                  )}
+                  {ev.registrationUrl && (
+                    <a
+                      href={ev.registrationUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ color: "#282882" }}
+                    >
+                      Register
+                    </a>
+                  )}
+                </p>
+              )}
               <p style={{ fontSize: 11.5, fontWeight: 700, color: "#8a6d00", margin: "0 0 10px" }}>
                 {spotsLabel(ev)}
               </p>

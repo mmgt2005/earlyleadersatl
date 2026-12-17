@@ -45,6 +45,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           when: normalized["when"] ?? "",
           capacity: Number(normalized["capacity"]) || 0,
           registered: Number(normalized["registered"]) || 0,
+          flyerUrl: normalized["flyerurl"] || undefined,
+          registrationUrl: normalized["registrationurl"] || undefined,
         };
       })
       .filter((event): event is EventItem => event !== null);
