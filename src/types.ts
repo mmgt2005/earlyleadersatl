@@ -14,6 +14,8 @@ export interface EventItem {
   capacity: number;
   registered: number;
   date: string | null;
+  flyerUrl?: string;
+  registrationUrl?: string;
 }
 
 export interface InterestForm {
